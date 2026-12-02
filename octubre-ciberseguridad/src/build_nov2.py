@@ -12,6 +12,7 @@ import build_rr3 as r3
 
 ROOT = b1.ROOT
 OUT = ROOT / "v7-noviembre"
+MES = "Noviembre"
 PUB = ROOT / "remotion-reels/public"
 for d in ("1080x1350", "1080x1920"): (OUT / d).mkdir(parents=True, exist_ok=True)
 rr.ICON["soc"] = "<path d='M20 4 6 10v9c0 8 6 13 14 17 8-4 14-9 14-17v-9z'/><path d='M14 20l4 4 8-8'/>"
@@ -207,7 +208,7 @@ def page_post(key, H, style):
 def page_reel(key):
     d = D[key]; c = d; H = 1920
     steps = "".join(f"<div style='display:flex;gap:26px;align-items:center;margin:22px 0'><div style='flex:none;width:72px;height:72px;border-radius:50%;background:{c['acc']};color:{c['onacc']};display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800'>{i+1}</div><div style='font-size:34px;font-weight:700;line-height:1.2'>{b}</div></div>" for i, b in enumerate(d["b"]))
-    body = (header(c, 110) + f"<div class='abs' style='left:76px;top:470px;font-size:24px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:{c['hi']}'>Noviembre · {d['area']}</div>"
+    body = (header(c, 110) + f"<div class='abs' style='left:76px;top:470px;font-size:24px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:{c['hi']}'>{MES} · {d['area']}</div>"
       + f"<div class='abs' style='left:76px;top:520px;right:90px;font-size:68px;font-weight:800;line-height:1.06;letter-spacing:-2px;text-shadow:0 3px 22px rgba(0,0,0,.6)'>{d['q']}</div>"
       + logo_chip(d["marca"], 76, 900, CW(d["marca"], 360), 130, 76)
       + r3.mascot(715, 700, 440, dark=True)

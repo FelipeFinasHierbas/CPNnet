@@ -265,6 +265,72 @@ export const RemotionRoot: React.FC = () => {
           seed: 5,
         }}
       />
+      <Composition
+        id="ReelDicVicarius"
+        component={Reel}
+        durationInFrames={540}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          etiqueta: "Diciembre",
+          pilar: "Vulnerabilidades",
+          marca: "vicarius",
+          fondo: "bgd_vicarius.jpg",
+          pregunta: "¿Qué vulnerabilidad corrige *primero*?",
+          puntos: [
+            "vScore pondera explotabilidad, criticidad del activo y estado de weaponización",
+            "Suma señales como EPSS y CISA KEV",
+            "Corrige con parche, script o protección sin parche",
+          ],
+          brand: { hi: "#5FE3CE", acc: "#0EC0A4", acc2: "#0A9C85", base: "#182954", dark: "#0E1A38", tinte: "14,26,56", onacc: "#08211e" },
+          seed: 35,
+        }}
+      />
+      <Composition
+        id="ReelDicSegura"
+        component={Reel}
+        durationInFrames={540}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          etiqueta: "Diciembre",
+          pilar: "Identidades",
+          marca: "segura",
+          fondo: "bgd_segura.jpg",
+          pregunta: "¿Puede demostrar *quién hizo qué* con las cuentas privilegiadas?",
+          puntos: [
+            "Sesiones privilegiadas grabadas, con video y registro de teclas",
+            "Rotación automática de credenciales en equipos, servicios y aplicaciones",
+            "Reportes de auditoría para marcos como PCI DSS, ISO 27001 y NIST",
+          ],
+          brand: { hi: "#4DE8D0", acc: "#00D1B5", acc2: "#00A892", base: "#003A32", dark: "#001F1B", tinte: "0,31,27", onacc: "#012B25" },
+          seed: 5,
+        }}
+      />
+      <Composition
+        id="ReelDicSonicWall"
+        component={Reel}
+        durationInFrames={540}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          etiqueta: "Diciembre",
+          pilar: "Seguridad de red",
+          marca: "sonicwall",
+          fondo: "bgd_sonicwall.jpg",
+          pregunta: "¿Qué pasa con los archivos *pesados o comprimidos*?",
+          puntos: [
+            "El firewall envía a Capture ATP solo lo que no se conoce como limpio ni malicioso",
+            "Cloud Secure Edge sube el límite del sandbox de 10 MB a 100 MB",
+            "Además descomprime los archivos antes de analizarlos",
+          ],
+          brand: { hi: "#BFD0FF", acc: "#F5F5F5", acc2: "#D5DCE8", base: "#285AE6", dark: "#0A1233", tinte: "10,18,51", onacc: "#0A1233" },
+          seed: 13,
+        }}
+      />
     </>
   );
 };

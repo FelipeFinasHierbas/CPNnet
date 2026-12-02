@@ -204,7 +204,7 @@ const Hook: React.FC<ReelProps> = ({ pilar, marca, fondo, pregunta, seed, etique
           flexWrap: "wrap",
           columnGap: 24,
           fontFamily: FAMILY,
-          fontSize: 118,
+          fontSize: pregunta.replace(/\*/g, "").length <= 40 ? 118 : pregunta.replace(/\*/g, "").length <= 55 ? 96 : 80,
           lineHeight: 1.04,
           fontWeight: 800,
           letterSpacing: -3,
