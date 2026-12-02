@@ -81,6 +81,48 @@ def pattern(kind, c, w, h, seed=3):
         cx, cy = w * .82, h * .18
         for r in range(90, 1500, 110): out.append(f"<circle cx='{cx:.0f}' cy='{cy:.0f}' r='{r}' fill='none' stroke='{a}' stroke-opacity='.12' stroke-width='2'/>")
         for ang in range(0, 360, 30): out.append(f"<line x1='{cx:.0f}' y1='{cy:.0f}' x2='{cx + 1500*math.cos(math.radians(ang)):.0f}' y2='{cy + 1500*math.sin(math.radians(ang)):.0f}' stroke='{a}' stroke-opacity='.07' stroke-width='2'/>")
+    elif kind == "circuit":
+        for _ in range(26):
+            x, y = R.randrange(0, w, 60), R.randrange(0, h, 60); pts = [(x, y)]
+            for _ in range(R.randint(2, 4)):
+                x += R.choice([-1, 1]) * R.randrange(60, 240, 60) if R.random() < .5 else 0
+                y += R.choice([-1, 1]) * R.randrange(60, 240, 60) if R.random() < .6 else 0
+                pts.append((x, y))
+            out.append("<polyline points='" + " ".join(f"{p[0]},{p[1]}" for p in pts) + f"' fill='none' stroke='{a}' stroke-opacity='.2' stroke-width='3' stroke-linejoin='round'/>")
+            out.append(f"<circle cx='{pts[-1][0]}' cy='{pts[-1][1]}' r='9' fill='none' stroke='{a}' stroke-opacity='.4' stroke-width='3'/><circle cx='{pts[0][0]}' cy='{pts[0][1]}' r='5' fill='{a}' fill-opacity='.35'/>")
+    elif kind == "grid3d":
+        hz = h * .38
+        for i in range(-12, 25): out.append(f"<line x1='{540 + (i-6)*40:.0f}' y1='{hz:.0f}' x2='{(i-6)*190 + 540:.0f}' y2='{h}' stroke='{a}' stroke-opacity='.16' stroke-width='2'/>")
+        for k in range(1, 16):
+            y = hz + (h - hz) * (k / 15) ** 2.1; out.append(f"<line x1='0' y1='{y:.0f}' x2='{w}' y2='{y:.0f}' stroke='{a}' stroke-opacity='{.06 + k*.012:.2f}' stroke-width='2'/>")
+        out.append(f"<rect x='0' y='{hz-2:.0f}' width='{w}' height='3' fill='{c['hi']}' fill-opacity='.3'/>")
+    elif kind == "topo":
+        for k in range(26):
+            cx, cy = w * .2, h * .75; rx = 90 + k * 62; ry = 70 + k * 52
+            d = " ".join(f"{'M' if t==0 else 'L'}{cx + (rx + 26*math.sin(t*3 + k))*math.cos(t/40*2*math.pi):.0f},{cy + (ry + 22*math.cos(t*2 + k))*math.sin(t/40*2*math.pi):.0f}" for t in range(41))
+            out.append(f"<path d='{d}' fill='none' stroke='{c['hi']}' stroke-opacity='{.05 + .004*(k%5):.3f}' stroke-width='2.5'/>")
+    elif kind == "chevrons":
+        for r in range(-1, int(h / 90) + 2):
+            for cx in range(-1, int(w / 120) + 2):
+                x, y = cx * 120 + (60 if r % 2 else 0), r * 90
+                out.append(f"<polyline points='{x},{y+30} {x+40},{y} {x+80},{y+30}' fill='none' stroke='{a}' stroke-opacity='{.22 if R.random()<.1 else .09}' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/>")
+    elif kind == "binary":
+        for gx in range(0, w, 54):
+            y = R.randint(-200, h - 100)
+            for k in range(R.randint(6, 16)):
+                out.append(f"<text x='{gx}' y='{y + k*44}' font-size='34' font-family='Montserrat' font-weight='700' fill='{a}' fill-opacity='{max(.03, .20 - k*.013):.2f}'>{R.choice('01')}</text>")
+    elif kind == "globe":
+        cx, cy, r = w * .5, h * .42, 640
+        out.append(f"<circle cx='{cx:.0f}' cy='{cy:.0f}' r='{r}' fill='none' stroke='{a}' stroke-opacity='.16' stroke-width='3'/>")
+        for k in range(1, 6): out.append(f"<ellipse cx='{cx:.0f}' cy='{cy:.0f}' rx='{r*k/6:.0f}' ry='{r}' fill='none' stroke='{a}' stroke-opacity='.10' stroke-width='2'/>")
+        for k in range(-4, 5): out.append(f"<ellipse cx='{cx:.0f}' cy='{cy + r*k/5:.0f}' rx='{r*math.sqrt(1-(k/5)**2):.0f}' ry='{r*.09:.0f}' fill='none' stroke='{a}' stroke-opacity='.10' stroke-width='2'/>")
+        for _ in range(16):
+            ang, rr = R.uniform(0, 6.28), R.uniform(.2, .95) * r; out.append(f"<circle cx='{cx + rr*math.cos(ang):.0f}' cy='{cy + rr*math.sin(ang):.0f}' r='7' fill='{a}' fill-opacity='.4'/>")
+    elif kind == "aurora":
+        for i, (fx, fy, rr) in enumerate([(.15, .2, 380), (.85, .55, 460), (.3, .9, 420)]):
+            out.append(f"<circle cx='{w*fx:.0f}' cy='{h*fy:.0f}' r='{rr}' fill='{a if i!=1 else c['acc2']}' fill-opacity='.13'/>")
+        out = [f"<defs><filter id='bl'><feGaussianBlur stdDeviation='90'/></filter></defs><g filter='url(#bl)'>" + "".join(out) + "</g>"]
+        for k in range(10): out.append(f"<line x1='0' y1='{k*h/9:.0f}' x2='{w}' y2='{k*h/9 - 160:.0f}' stroke='{c['hi']}' stroke-opacity='.05' stroke-width='2'/>")
     return f"<svg class='abs' style='left:0;top:0' width='{w}' height='{h}' viewBox='0 0 {w} {h}'>{''.join(out)}</svg>"
 
 CSS = lambda H, c: b1.FONTS + f"""
@@ -185,7 +227,7 @@ def post_B(d, H, dy):
     panel_h = 600 + dy
     body = (f"<div class='abs' style='left:0;top:{panel_h}px;width:1080px;height:{H-panel_h}px;background:{light}'></div>"
       + f"<div class='abs' style='left:0;top:0;width:1080px;height:{panel_h}px;background:radial-gradient(800px 600px at 88% 10%,{c['acc']}55,transparent 65%),linear-gradient(160deg,{c['dark']},{c['base']})'></div>"
-      + pattern(c['pat'], c, 1080, panel_h, 4)
+      + pattern(d.get('bg') or c['pat'], c, 1080, panel_h, 4)
       + f"<div class='abs' style='left:0;top:{panel_h-6}px;width:1080px;height:6px;background:{c['acc']}'></div>"
       + header(c, 64 + dy) + logo_chip(d["marca"], 76, 248 + dy, CW(d["marca"], 400), 124, 74)
       + f"<div class='abs' style='left:{76+CW(d['marca'],400)+34}px;top:{284+dy}px;font-size:21px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:{c['hi']};max-width:480px;line-height:1.2'>{d['area']}</div>"
@@ -201,7 +243,7 @@ def post_B(d, H, dy):
 def page_post(key, H, style):
     d = D[key]; dy = 0 if H == 1350 else (330 if style == "B" else 285)
     c = d
-    bg = dark_bg(c, H, seed=d.get("seed", 3)) if style == "A" else f"<div class='abs' style='inset:0;background:{c['dark']}'></div>"
+    bg = dark_bg(c, H, kind=d.get("bg"), seed=d.get("seed", 3)) if style == "A" else f"<div class='abs' style='inset:0;background:{c['dark']}'></div>"
     body = post_A(d, H, dy) if style == "A" else post_B(d, H, dy)
     return doc(H, c, bg, body)
 
@@ -215,7 +257,7 @@ def page_reel(key):
       + f"<div class='abs' style='left:76px;right:76px;top:1120px'>{steps}</div>"
       + f"<div class='abs' style='left:76px;right:76px;top:1520px;height:96px;border-radius:28px;background:linear-gradient(135deg,{c['acc']},{c['acc2']});color:{c['onacc']};display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800'>Habla con tu ejecutivo CPNnet</div>"
       + f"<div class='abs' style='left:76px;top:1660px;font-size:26px;font-weight:700;opacity:.9'>#CPNnetPartners</div>")
-    return doc(H, c, dark_bg(c, H, seed=d.get("seed", 3)), body)
+    return doc(H, c, dark_bg(c, H, kind=d.get("bg"), seed=d.get("seed", 3)), body)
 
 def page_event(H, kicker, fecha, btn):
     c = dict(BR["faronics"], area="Endpoints"); dy = 0 if H == 1350 else 285

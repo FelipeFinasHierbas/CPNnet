@@ -45,6 +45,9 @@ D = {
    b=["Monitoreo, investigación y respuesta 24/7/365", "Los analistas actúan: aíslan equipos, terminan procesos y deshabilitan usuarios", "Respuesta a incidentes incluida, según el plan"], entrada="Revisión de cobertura para fin de año"),
 }
 for v in D.values(): v.update(n.BR[v["marca"]] | {"marca": v["marca"]})
+BG = dict(sophos_costo="grid3d", vicarius_prio="circuit", safetica_byod="topo", action1_anillos="chevrons", segura_audit="binary",
+          kriptos_dlp="aurora", seceon_cumplimiento="globe", sonicwall_sandbox="grid3d", aikido_triage="circuit", sophos_mdr="globe")
+for k, v in BG.items(): D[k]["bg"] = v
 n.D.update(D)
 
 def fest(H, kind):
@@ -92,7 +95,7 @@ if __name__ == "__main__":
         if not only:
             for k in ("vicarius", "segura", "sonicwall"):
                 c = n.BR[k]; pg = br.new_page(viewport={"width": 1080, "height": 1920})
-                pg.set_content(n.doc(1920, c, n.dark_bg(c, 1920, seed=7), ""), timeout=60000); pg.wait_for_timeout(300)
+                pg.set_content(n.doc(1920, c, n.dark_bg(c, 1920, kind={"vicarius":"circuit","segura":"binary","sonicwall":"grid3d"}[k], seed=7), ""), timeout=60000); pg.wait_for_timeout(300)
                 pg.screenshot(path=str(n.PUB / f"bgd_{k}.jpg"), type="jpeg", quality=90); pg.close()
         for num, fecha, name, kind, fn in PIECES:
             if only and num not in only: continue
