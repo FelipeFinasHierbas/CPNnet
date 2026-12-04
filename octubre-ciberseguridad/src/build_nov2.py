@@ -23,7 +23,7 @@ BR = {
  "safetica": dict(dark="#052B4D", base="#0A6FC2", acc="#00BDA5", acc2="#009C88", hi="#A5F3FF", onacc="#032a26", pat="waves", nombre="Safetica", area="Usuarios", icon="usuarios"),
  "faronics": dict(dark="#0E1317", base="#2B1216", acc="#D52027", acc2="#A8171D", hi="#FF7378", onacc="#ffffff", pat="squares", nombre="Faronics", area="Endpoints", icon="endpoints"),
  "action1":  dict(dark="#021E33", base="#02457A", acc="#00CCFF", acc2="#00A6D1", hi="#7BE6FF", onacc="#021E33", pat="dots", nombre="Action1", area="Vulnerabilidades", icon="vulnerabilidades"),
- "vicarius": dict(dark="#0E1A38", base="#182954", acc="#0EC0A4", acc2="#0A9C85", hi="#5FE3CE", onacc="#08211e", pat="hex", nombre="Vicarius", area="Vulnerabilidades", icon="vulnerabilidades"),
+ "vicarius": dict(dark="#150E3A", base="#2A1B6B", acc="#7C4DFF", acc2="#5B2FD6", hi="#C4B0FF", onacc="#FFFFFF", pat="hex", nombre="Vicarius", area="Vulnerabilidades", icon="vulnerabilidades"),
  "sophos":   dict(dark="#032C52", base="#0070C0", acc="#5CB8FF", acc2="#2F9AEA", hi="#B5DDFF", onacc="#032C52", pat="shields", nombre="Sophos", area="Red y endpoint", icon="soc"),
  "sonicwall": dict(dark="#0A1233", base="#285AE6", acc="#F5F5F5", acc2="#D5DCE8", hi="#BFD0FF", onacc="#0A1233", pat="bricks", nombre="SonicWall", area="Seguridad de red", icon="soc"),
  "kriptos":  dict(CP, pat="tiles", nombre="Kriptos", area="Datos", icon="datos"),

@@ -197,7 +197,7 @@ export const RemotionRoot: React.FC = () => {
             "Protección sin parche mientras llega la actualización",
             "Scripting para corregir configuraciones",
           ],
-          brand: { hi: "#5FE3CE", acc: "#0EC0A4", acc2: "#0A9C85", base: "#182954", dark: "#0E1A38", tinte: "14,26,56", onacc: "#08211e" },
+          brand: { hi: "#C4B0FF", acc: "#7C4DFF", acc2: "#5B2FD6", base: "#2A1B6B", dark: "#150E3A", tinte: "21,14,58", onacc: "#FFFFFF" },
           seed: 35,
         }}
       />
@@ -283,7 +283,7 @@ export const RemotionRoot: React.FC = () => {
             "Suma señales como EPSS y CISA KEV",
             "Corrige con parche, script o protección sin parche",
           ],
-          brand: { hi: "#5FE3CE", acc: "#0EC0A4", acc2: "#0A9C85", base: "#182954", dark: "#0E1A38", tinte: "14,26,56", onacc: "#08211e" },
+          brand: { hi: "#C4B0FF", acc: "#7C4DFF", acc2: "#5B2FD6", base: "#2A1B6B", dark: "#150E3A", tinte: "21,14,58", onacc: "#FFFFFF" },
           seed: 35,
         }}
       />

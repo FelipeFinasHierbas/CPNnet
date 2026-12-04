@@ -264,9 +264,9 @@ const Point: React.FC<{ n: number; text: string } & ReelProps> = ({ n, text, mar
           fontSize: 560,
           fontWeight: 800,
           lineHeight: 1,
-          color: "transparent",
+          color: "var(--acc, #3f86d0)",
           WebkitTextStroke: `6px var(--hi, #84BAE1)`,
-          opacity: interpolate(frame, [0, 18], [0, 0.55], clampOpts),
+          opacity: interpolate(frame, [0, 18], [0, 0.8], clampOpts),
           translate: interpolate(frame, [0, 30], ["-200px 0px", "0px 0px"], { ...clampOpts, easing: ease }),
         }}
       >
@@ -332,14 +332,14 @@ const Cta: React.FC<ReelProps> = ({ marca, fondo, seed }) => {
       <Particles seed={seed + 9} />
       <Img
         src={staticFile("logo-blanco.png")}
-        style={{ position: "absolute", left: 320, top: 290, width: 440, scale: pop(0) }}
+        style={{ position: "absolute", left: 340, top: 170, width: 400, scale: pop(0) }}
       />
       <div
         style={{
           position: "absolute",
           left: 80,
           right: 80,
-          top: 600,
+          top: 650,
           textAlign: "center",
           fontFamily: FAMILY,
           fontSize: 92,
