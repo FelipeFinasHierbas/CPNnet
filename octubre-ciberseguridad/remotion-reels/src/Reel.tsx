@@ -34,6 +34,7 @@ export type Brand = { readonly hi: string; readonly acc: string; readonly acc2: 
 export type ReelProps = {
   readonly brand?: Brand;
   readonly etiqueta?: string;
+  readonly chipH?: number;
   readonly pilar: string;
   readonly marca: string;
   readonly fondo: string;
@@ -162,7 +163,7 @@ export const Mascota: React.FC<{ left: number; top: number; height: number; dela
 };
 
 // ------------------------------------------------------------------ escena 1: gancho
-const Hook: React.FC<ReelProps> = ({ pilar, marca, fondo, pregunta, seed, etiqueta }) => {
+const Hook: React.FC<ReelProps> = ({ pilar, marca, fondo, pregunta, seed, etiqueta, chipH }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   let on = false;
@@ -233,7 +234,7 @@ const Hook: React.FC<ReelProps> = ({ pilar, marca, fondo, pregunta, seed, etique
       <Mascota left={610} top={1110} height={600} delay={50} />
       <Chip
         marca={marca}
-        height={96}
+        height={chipH ?? 96}
         style={{
           position: "absolute",
           left: 80,

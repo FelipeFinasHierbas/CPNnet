@@ -322,6 +322,7 @@ export const RemotionRoot: React.FC = () => {
           marca: "sonicwall",
           fondo: "bgd_sonicwall.jpg",
           pregunta: "¿Qué pasa con los archivos *pesados o comprimidos*?",
+          chipH: 62,
           puntos: [
             "El firewall envía a Capture ATP solo lo que no se conoce como limpio ni malicioso",
             "Cloud Secure Edge sube el límite del sandbox de 10 MB a 100 MB",
