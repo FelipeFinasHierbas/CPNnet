@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { Reel } from "./Reel";
+import { Navidad } from "./Navidad";
 import { Webinar } from "./Webinar";
 import { SeguraDomum } from "./SeguraDomum";
 import { WebinarHoy } from "./WebinarHoy";
@@ -8,6 +9,9 @@ import { WebinarHoy } from "./WebinarHoy";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="NavidadVertical" component={Navidad} durationInFrames={450} fps={30} width={1080} height={1920} />
+      <Composition id="NavidadHorizontal" component={Navidad} durationInFrames={450} fps={30} width={1920} height={1080} />
+      <Composition id="NavidadFeed" component={Navidad} durationInFrames={450} fps={30} width={1080} height={1350} />
       <Composition
         id="ReelSegura"
         component={Reel}
