@@ -30,12 +30,12 @@ const layoutFor = (w: number, h: number): Layout => {
     };
   if (h > 1500)
     return {
-      logo: { x: 410, y: 80, w: 260 },
-      title: { x: 40, y: 310, w: 1000, size: 138, align: "center" },
-      tree: { x: 180, y: 540, w: 720 },
-      robot: { x: 735, y: 1090, h: 450 },
-      msg: { x: 90, y: 1555, w: 900, size: 40 },
-      foot: { x: 90, y: 1745, w: 900 },
+      logo: { x: 445, y: 195, w: 190 },
+      title: { x: 100, y: 360, w: 880, size: 148, align: "center" },
+      tree: { x: 275, y: 690, w: 530 },
+      robot: { x: 690, y: 975, h: 370 },
+      msg: { x: 140, y: 1368, w: 800, size: 35 },
+      foot: { x: 100, y: 1488, w: 880 },
     };
   return {
     logo: { x: 450, y: 26, w: 180 },
@@ -78,6 +78,44 @@ const Sky: React.FC = () => {
           const p = ((i + (frame / 45)) % 9) / 9;
           const y = h * 0.74 + p * p * h * 0.26;
           return <line key={`h${i}`} x1={0} y1={y} x2={w} y2={y} stroke={CYAN} strokeOpacity={0.05 + p * 0.15} strokeWidth={2} />;
+        })}
+        {/* estrellas fugaces */}
+        {[[18, 0.05, 0.1], [200, 0.55, 0.05], [335, 0.0, 0.2], [405, 0.6, 0.14]].map(([from, fx, fy], i) => {
+          const p = interpolate(frame, [from, from + 28], [0, 1], clampOpts);
+          if (p <= 0 || p >= 1) return null;
+          const x = w * fx + p * w * 0.5;
+          const y = h * fy + p * h * 0.16;
+          return (
+            <g key={`f${i}`} opacity={Math.sin(p * Math.PI)}>
+              <line x1={x - w * 0.16} y1={y - h * 0.052} x2={x} y2={y} stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.6} />
+              <circle cx={x} cy={y} r={7} fill="#fff" />
+            </g>
+          );
+        })}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+const Fireworks: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { width: w, height: h } = useVideoConfig();
+  const shots = [[262, 0.2, 0.37], [284, 0.82, 0.41], [335, 0.17, 0.53], [372, 0.83, 0.35], [405, 0.2, 0.39], [420, 0.82, 0.5]];
+  return (
+    <AbsoluteFill>
+      <svg width={w} height={h}>
+        {shots.map(([from, fx, fy], s) => {
+          const p = interpolate(frame, [from, from + 36], [0, 1], { ...clampOpts, easing: ease });
+          if (p <= 0 || p >= 1) return null;
+          return (
+            <g key={s} transform={`translate(${w * fx} ${h * fy + p * p * 40})`} opacity={1 - p * p}>
+              {Array.from({ length: 22 }, (_, i) => {
+                const a = (i / 22) * Math.PI * 2;
+                const d = 25 + p * (i % 2 ? 110 : 160);
+                return <line key={i} x1={Math.cos(a) * d * 0.72} y1={Math.sin(a) * d * 0.72} x2={Math.cos(a) * d} y2={Math.sin(a) * d} stroke={LIGHTS[(s + (i % 2)) % 4]} strokeWidth={5} strokeLinecap="round" />;
+              })}
+            </g>
+          );
         })}
       </svg>
     </AbsoluteFill>
@@ -137,9 +175,10 @@ const Star: React.FC<{ r: number }> = ({ r }) => {
 const Gift: React.FC<{ x: number; s: number; color: string; delay: number }> = ({ x, s, color, delay }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const k = spring({ frame: frame - delay, fps, config: { damping: 10 } });
+  const k = spring({ frame: frame - delay, fps, config: { damping: 8, mass: 0.9 } });
+  const hop = Math.max(0, Math.sin((frame - delay) / 9)) * (frame > 300 ? 14 : 0);
   return (
-    <g transform={`translate(${x} ${735}) scale(${k})`}>
+    <g transform={`translate(${x} ${735 - (1 - k) * 620 - hop}) rotate(${(1 - k) * 40})`} opacity={frame < delay ? 0 : 1}>
       <rect x={-s / 2} y={-s * 0.8} width={s} height={s * 0.8} rx={8} fill={color} />
       <rect x={-s * 0.58} y={-s * 0.95} width={s * 1.16} height={s * 0.22} rx={5} fill={color} stroke="#fff" strokeOpacity={0.35} />
       <rect x={-7} y={-s * 0.95} width={14} height={s * 0.95} fill="#fff" opacity={0.85} />
@@ -200,6 +239,22 @@ const Tree: React.FC<{ box: Box }> = ({ box }) => {
           </g>
         );
       })}
+      {/* espiral de magia que sube hasta la estrella */}
+      {Array.from({ length: 46 }, (_, i) => {
+        const up = interpolate(frame, [8 + i * 0.9, 100 + i * 0.9], [0, 1], clampOpts);
+        const loop = frame > 190 ? (frame / 150 + i / 46) % 1 : up;
+        if (frame <= 190 && (up <= 0 || up >= 1)) return null;
+        const y = 700 - loop * 610;
+        const half = 40 + (y - 80) * 0.45;
+        const a = loop * Math.PI * 9 + (frame > 190 ? 0 : i * 0.08);
+        const front = Math.sin(a) > 0;
+        return <circle key={`m${i}`} cx={300 + Math.cos(a) * half} cy={y + Math.sin(a) * 22} r={front ? 6 : 3.5} fill={i % 3 ? "#FFF3C4" : CYAN} opacity={(front ? 0.95 : 0.4) * Math.min(1, Math.sin(loop * Math.PI) * 2)} />;
+      })}
+      {/* anillos de luz de la estrella */}
+      {[0, 1, 2].map((i) => {
+        const p = (((frame - 130 + i * 22) % 66) + 66) % 66 / 66;
+        return frame > 130 ? <circle key={`r${i}`} cx={300} cy={78} r={50 + p * 130} fill="none" stroke={GOLD} strokeWidth={3} opacity={(1 - p) * 0.55} /> : null;
+      })}
       {/* guirnaldas */}
       {[[250, 70], [410, 130], [570, 195]].map(([y, half], g) =>
         Array.from({ length: 15 }, (_, i) => {
@@ -235,12 +290,15 @@ const Robot: React.FC<{ x: number; y: number; h: number }> = ({ x, y, h }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const w = h * (931 / 1451);
-  const k = spring({ frame: frame - 150, fps, config: { damping: 13 } });
+  const k = interpolate(frame, [145, 205], [0, 1], { ...clampOpts, easing: ease });
+  const hops = frame < 205 ? Math.abs(Math.sin(k * Math.PI * 3)) * 130 * (1 - k) : 0;
+  const jump = [290, 370].reduce((acc, f) => acc + Math.sin(interpolate(frame, [f, f + 24], [0, Math.PI], clampOpts)) * 75, 0);
+  const tilt = (1 - k) * 14 + Math.sin(frame / 14) * 2.2 * k;
   const hat = spring({ frame: frame - 180, fps, config: { damping: 8 } });
   return (
-    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, opacity: Math.min(1, k * 2), translate: `0px ${(1 - k) * 260 + Math.sin(frame / 18) * 5}px` }}>
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, opacity: Math.min(1, k * 3), translate: `${(1 - k) * 520}px ${-hops - jump}px`, rotate: `${tilt}deg`, transformOrigin: "50% 90%" }}>
       <Img src={staticFile("mascota.png")} style={{ width: w, height: h, filter: "drop-shadow(0 18px 34px rgba(0,0,0,.45))" }} />
-      <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: Math.min(1, hat * 3), translate: `0px ${(1 - hat) * -120}px` }} width={w} height={h} viewBox="0 0 931 1451">
+      <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: Math.min(1, hat * 3), translate: `0px ${(1 - hat) * -260}px`, rotate: `${(1 - hat) * -200}deg`, transformOrigin: "55% 4%" }} width={w} height={h} viewBox="0 0 931 1451">
         <path d="M250 108 C 290 -130, 560 -190, 720 -60 C 790 -5, 830 70, 838 140 C 790 70, 735 55, 690 115 C 560 40, 390 40, 250 108 Z" fill="#D7263D" />
         <path d="M232 128 C 360 30, 590 30, 712 128 C 722 150, 708 182, 682 176 C 560 108, 385 108, 262 176 C 236 184, 222 150, 232 128 Z" fill="#fff" />
         <circle cx={842} cy={158} r={52} fill="#fff" />
@@ -252,15 +310,16 @@ const Robot: React.FC<{ x: number; y: number; h: number }> = ({ x, y, h }) => {
 // ------------------------------------------------------------------ textos
 const Words: React.FC<{ layout: Layout }> = ({ layout }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
   const { title, msg, foot, logo } = layout;
   const center = title.align === "center";
   const word = (text: string, from: number, color: string, glow: string) => (
     <div style={{ display: "flex", justifyContent: center ? "center" : "flex-start", lineHeight: 1.04 }}>
       {text.split("").map((ch, i) => {
         const k = spring({ frame: frame - from - i * 2.5, fps, config: { damping: 11 } });
+        const wave = Math.max(0, Math.sin((frame - from - i * 4) / 12)) ** 8 * (frame > from + 60 ? 1 : 0);
         return (
-          <span key={i} style={{ display: "inline-block", color, opacity: Math.min(1, k * 1.6), translate: `0px ${(1 - k) * 60}px`, scale: String(0.5 + 0.5 * k), textShadow: `0 0 34px ${glow}, 0 8px 24px rgba(0,0,0,.5)` }}>
+          <span key={i} style={{ display: "inline-block", color, opacity: Math.min(1, k * 1.6), translate: `0px ${(1 - k) * -170 - wave * 16}px`, rotate: `${(1 - k) * (i % 2 ? 45 : -45)}deg`, filter: `brightness(${1 + wave * 0.5})`, textShadow: `0 0 ${34 + wave * 30}px ${glow}, 0 8px 24px rgba(0,0,0,.5)` }}>
             {ch}
           </span>
         );
@@ -275,7 +334,7 @@ const Words: React.FC<{ layout: Layout }> = ({ layout }) => {
     <AbsoluteFill style={{ fontFamily: FAMILY }}>
       <Img src={staticFile("logo-blanco.png")} style={{ position: "absolute", left: logo.x, top: logo.y, width: logo.w, opacity: interpolate(frame, [5, 30], [0, 1], clampOpts) }} />
       <div style={{ position: "absolute", left: title.x, top: title.y, width: title.w, fontSize: title.size, fontWeight: 800, letterSpacing: -3 }}>
-        {center ? (
+        {center && width < height && height < 1500 ? (
           <div style={{ display: "flex", justifyContent: "center", gap: title.size * 0.28 }}>
             {word("Feliz", 185, "#fff", "rgba(111,227,245,.55)")}
             {word("Navidad", 198, GOLD, "rgba(255,190,80,.7)")}
@@ -308,14 +367,20 @@ export const Navidad: React.FC = () => {
     fontsReady.then(() => continueRender(handle));
   }, [handle]);
   const { width, height } = useVideoConfig();
+  const frame = useCurrentFrame();
   const layout = layoutFor(width, height);
+  const zoom = interpolate(frame, [0, 60, 165], [1.55, 1.45, 1], { ...clampOpts, easing: ease });
+  const drift = interpolate(frame, [165, 450], [1, 1.035], clampOpts);
   return (
     <AbsoluteFill>
       <Audio src={staticFile("navidad.wav")} />
       <Sky />
       <Snow count={130} layer="fondo" />
-      <Tree box={layout.tree} />
-      <Robot {...layout.robot} />
+      <Fireworks />
+      <AbsoluteFill style={{ scale: String(zoom * drift), transformOrigin: `${layout.tree.x + layout.tree.w / 2}px ${layout.tree.y + layout.tree.w * 0.35}px` }}>
+        <Tree box={layout.tree} />
+        <Robot {...layout.robot} />
+      </AbsoluteFill>
       <Words layout={layout} />
       <Snow count={22} layer="frente" big />
     </AbsoluteFill>
