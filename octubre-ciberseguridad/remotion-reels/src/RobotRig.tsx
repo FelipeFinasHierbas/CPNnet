@@ -19,6 +19,8 @@ export type Pose = {
   /** izquierda y derecha según se ve en pantalla */
   izq: Lado;
   der: Lado;
+  /** si está presente, corre de tres cuartos hacia la derecha. fase: 1 = dos pasos; fuerza: 0 a 1 */
+  corre?: { fase: number; fuerza: number };
 };
 
 export const quieto = (): Pose => ({
@@ -87,7 +89,113 @@ const Brazo: React.FC<{ lado: "izq" | "der"; l: Lado }> = ({ lado, l }) => {
   );
 };
 
+// Ciclo de carrera de una pierna: [fase, ángulo del muslo hacia adelante, flexión de rodilla]
+const CICLO = [
+  [0, 30, 14],
+  [0.15, 6, 34],
+  [0.35, -32, 18],
+  [0.5, -26, 92],
+  [0.68, 10, 112],
+  [0.85, 42, 62],
+];
+
+// Catmull-Rom periódico, para que no haya tirones entre poses
+const ciclo = (u: number, col: 1 | 2) => {
+  const n = CICLO.length;
+  const t = ((u % 1) + 1) % 1;
+  let i = n - 1;
+  while (CICLO[i][0] > t) i--;
+  const en = (k: number) => CICLO[(k + n) % n];
+  const fin = i === n - 1 ? 1 : en(i + 1)[0];
+  const x = (t - en(i)[0]) / (fin - en(i)[0]);
+  const [a, b, c, d] = [en(i - 1)[col], en(i)[col], en(i + 1)[col], en(i + 2)[col]];
+  return 0.5 * (2 * b + (c - a) * x + (2 * a - 5 * b + 4 * c - d) * x * x + (3 * b - a - 3 * c + d) * x * x * x);
+};
+
+const rad = (g: number) => (g * Math.PI) / 180;
+const girar = (x: number, y: number, g: number) => ({ x: x * Math.cos(rad(g)) - y * Math.sin(rad(g)), y: x * Math.sin(rad(g)) + y * Math.cos(rad(g)) });
+
+// Posición de una pierna de perfil (siempre con las piezas derechas, que apuntan hacia donde corre)
+const piernaLado = (fase: number, fuerza: number, caderaX: number) => {
+  const muslo = ciclo(fase, 1) * fuerza;
+  const flex = 6 + (ciclo(fase, 2) - 6) * fuerza;
+  const giroMuslo = 16.7 - muslo; // 16,7° = apertura del muslo en el dibujo original
+  const r = girar(50, 167, giroMuslo);
+  const rodilla = { x: caderaX + r.x, y: 718 + r.y };
+  const giroBota = flex - muslo;
+  const suela = Math.max(...[[-50, 208], [42, 226], [145, 208]].map(([x, y]) => rodilla.y + girar(x, y, giroBota).y));
+  return { caderaX, giroMuslo, rodilla, giroBota, suela };
+};
+
+const PiernaLado: React.FC<{ q: ReturnType<typeof piernaLado>; dy: number; lejos?: boolean }> = ({ q, dy, lejos }) => (
+  <div style={{ position: "absolute", left: 0, top: 0, filter: lejos ? "brightness(.68)" : undefined }}>
+    <Grupo x={608} y={885} dx={q.rodilla.x - 608} dy={q.rodilla.y - 885 + dy} giro={q.giroBota}>
+      <Rotula x={608} y={885} r={40} />
+      <Parte n="bota_der" />
+    </Grupo>
+    <Grupo x={558} y={718} dx={q.caderaX - 558} dy={dy} giro={q.giroMuslo}>
+      <Parte n="muslo_der" />
+    </Grupo>
+  </div>
+);
+
+const BrazoLado: React.FC<{ x: number; angulo: number; fuerza: number; lejos?: boolean }> = ({ x, angulo, fuerza, lejos }) => (
+  <div style={{ position: "absolute", left: 0, top: 0, filter: lejos ? "brightness(.68)" : undefined }}>
+    <Grupo x={658} y={432} dx={x - 658} giro={26 - angulo}>
+      <Parte n="brazo_der" />
+      <Grupo x={730} y={580} giro={-20 - 62 * fuerza}>
+        <Rotula x={730} y={580} r={34} />
+        <Parte n="antebrazo_der" />
+      </Grupo>
+    </Grupo>
+  </div>
+);
+
+// Cara girada hacia la derecha: tapa la de frente y la dibuja desplazada
+const CaraLado: React.FC = () => (
+  <>
+    <div style={{ position: "absolute", left: 335, top: 158, width: 260, height: 145, borderRadius: 50, background: "#0a0a0b", filter: "blur(5px)" }} />
+    <svg style={{ position: "absolute", left: 0, top: 0 }} width={LIENZO.w} height={LIENZO.h}>
+      <rect x={414} y={172} width={44} height={86} rx={22} fill="#55b6fb" />
+      <rect x={566} y={174} width={34} height={82} rx={17} fill="#55b6fb" />
+      <path d="M472 266 Q508 302 544 266" fill="none" stroke="#55b6fb" strokeWidth={10} strokeLinecap="round" />
+    </svg>
+  </>
+);
+
+const RobotCorre: React.FC<{ fase: number; fuerza: number }> = ({ fase, fuerza }) => {
+  const cerca = piernaLado(fase, fuerza, 425);
+  const lejos = piernaLado(fase + 0.5, fuerza, 500);
+  // el pie de apoyo siempre toca el suelo; entre paso y paso hay una fase de vuelo
+  const paso = (((fase * 2) % 1) + 1) % 1;
+  const vuelo = paso > 0.64 ? Math.sin(((paso - 0.64) / 0.36) * Math.PI) * 48 * fuerza : 0;
+  const dy = SUELO - Math.max(cerca.suela, lejos.suela) - vuelo;
+  const brazo = (f: number) => -8 - ciclo(f, 1) * 1.1 * fuerza;
+  return (
+    <div style={{ position: "relative", width: LIENZO.w, height: LIENZO.h }}>
+      <PiernaLado q={lejos} dy={dy} lejos />
+      <Grupo x={463} y={720} dy={dy} giro={11 * fuerza}>
+        <BrazoLado x={578} angulo={brazo(fase + 0.5)} fuerza={fuerza} lejos />
+      </Grupo>
+      <PiernaLado q={cerca} dy={dy} />
+      <Grupo x={463} y={720} dy={dy} giro={11 * fuerza}>
+        <div style={{ position: "absolute", left: 0, top: 0, width: LIENZO.w, height: LIENZO.h, transformOrigin: "463px 600px", transform: "scaleX(.84)" }}>
+          <Rotula x={340} y={450} r={44} />
+          <Rotula x={586} y={450} r={44} />
+          <Parte n="torso" />
+        </div>
+        <Grupo x={465} y={385} dx={16} giro={-6 * fuerza + Math.sin(fase * Math.PI * 4 - 1) * 1.8}>
+          <Parte n="cabeza" />
+          <CaraLado />
+        </Grupo>
+        <BrazoLado x={345} angulo={brazo(fase)} fuerza={fuerza} />
+      </Grupo>
+    </div>
+  );
+};
+
 export const RobotRig: React.FC<{ pose: Pose }> = ({ pose }) => {
+  if (pose.corre) return <RobotCorre {...pose.corre} />;
   const { agacha, rebote, inclina, cabeza, parpadeo } = pose;
   const baja = agacha - rebote;
   return (
