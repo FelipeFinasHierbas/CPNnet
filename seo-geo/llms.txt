@@ -1,0 +1,44 @@
+# CPNnet Security
+
+> Distribuidor de ciberseguridad para integradores, resellers y MSSP en Chile, Perú y Colombia, con más de 18 años de experiencia y más de 21 marcas en 6 categorías de riesgo. Vende a través de canales.
+
+- Contacto: ventas@cpnnetsecurity.com, +56 2 3245 9825
+- Oficinas: Santiago, Lima, Bogotá y Miami
+- Centro de Entrenamiento Autorizado (ATC) de Sophos
+
+## Empresa
+- [Nuestra empresa](https://www.cpnnetsecurity.com/nuestra-empresa/)
+- [Servicios para canales](https://www.cpnnetsecurity.com/servicios-cpnnet-security/)
+- [Contacto](https://www.cpnnetsecurity.com/contacto/)
+
+## Por país
+- [Chile](https://www.cpnnetsecurity.com/chile/)
+- [Perú](https://www.cpnnetsecurity.com/peru/)
+- [Colombia](https://www.cpnnetsecurity.com/colombia/)
+
+## Marcas
+- [SonicWall](https://www.cpnnetsecurity.com/portfolio/sonicwall/): firewalls de nueva generación y Cloud Secure Edge para redes distribuidas
+- [Sophos](https://www.cpnnetsecurity.com/portfolio/sophos/): firewall, endpoint y MDR en una plataforma adaptativa con IA
+- [Seceon](https://www.cpnnetsecurity.com/portfolio/seceon/): plataforma de IA para detectar y responder amenazas, pensada para MSSP
+- [Teramind](https://www.cpnnetsecurity.com/portfolio/teramind/): monitoreo de actividad de usuarios y riesgo interno
+- [Action1](https://www.cpnnetsecurity.com/portfolio/action1/): parchado y gestión de endpoints nativa de la nube, sin VPN
+- [Ironchip](https://www.cpnnetsecurity.com/portfolio/ironchip/): identidad y detección de fraude basadas en ubicación
+- [LastPass](https://www.cpnnetsecurity.com/portfolio/lastpass/): gestión de contraseñas y accesos seguros
+- [Hacknoid](https://www.cpnnetsecurity.com/portfolio/hacknoid/): detección y gestión continua de vulnerabilidades
+- [AlgoSec](https://www.cpnnetsecurity.com/portfolio/algosec/): gestión de políticas de seguridad en redes híbridas
+- [GoTo](https://www.cpnnetsecurity.com/portfolio/goto/): telefonía y comunicaciones empresariales en la nube
+- [Appgate](https://www.cpnnetsecurity.com/portfolio/appgate/): acceso Zero Trust (ZTNA) de enrutamiento directo
+- [Ridge Security](https://www.cpnnetsecurity.com/portfolio/ridge/): pentesting automatizado y seguridad ofensiva con IA
+- [Veracode](https://www.cpnnetsecurity.com/portfolio/veracode/): seguridad de aplicaciones en todo el ciclo de desarrollo
+- [Stellar Cyber](https://www.cpnnetsecurity.com/portfolio/stellarcyber/): plataforma de operaciones de seguridad (Open XDR)
+- [Safetica](https://www.cpnnetsecurity.com/portfolio/safetica/): protección de datos y riesgo interno (DLP) con IA
+- [Faronics](https://www.cpnnetsecurity.com/portfolio/faronics/): gestión remota de equipos con Faronics Cloud y Deep Freeze
+- [Cymulate](https://www.cpnnetsecurity.com/portfolio/cymulate/): validación continua de exposición y defensas
+- [Kriptos](https://www.cpnnetsecurity.com/portfolio/kriptos/): clasificación y gobierno de datos no estructurados con IA
+- [Vicarius](https://www.cpnnetsecurity.com/portfolio/vicarius/): remediación de vulnerabilidades, incluso sin parche
+- [Aikido](https://www.cpnnetsecurity.com/portfolio/aikido/): seguridad de código, nube y entorno de ejecución
+- [Segura](https://www.cpnnetsecurity.com/portfolio/segura/): gestión de accesos privilegiados (PAM)
+
+## Recursos
+- [Noticias](https://www.cpnnetsecurity.com/noticias/)
+- [Webinars](https://www.cpnnetsecurity.com/webinars/)
