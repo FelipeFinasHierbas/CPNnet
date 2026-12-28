@@ -69,8 +69,9 @@ def fest(H, kind):
     return n.doc(H, c, bg, body)
 
 def cierre(H):
-    h = n.page_cierre(H)
-    return h.replace("Noviembre: ¿dónde <span style='color:#3A84BD'>empezamos</span> con tu cliente?", "2027: ¿por dónde <span style='color:#3A84BD'>empezamos</span> con tu cliente?").replace("CPNnet | Cierre de noviembre", "CPNnet | Mirando a 2027")
+    mascot, r3.mascot = r3.mascot, lambda *a, **k: ""  # esta pieza va sin robot
+    h = n.page_cierre(H); r3.mascot = mascot
+    return h.replace("width:640px", "width:928px").replace("Noviembre: ¿dónde <span style='color:#3A84BD'>empezamos</span> con tu cliente?", "2027: ¿por dónde <span style='color:#3A84BD'>empezamos</span> con tu cliente?").replace("CPNnet | Cierre de noviembre", "CPNnet | Mirando a 2027")
 
 PIECES = [
  ("01", "Mié 2 dic", "sophos-costo-ransomware", "both", lambda H: n.page_post("sophos_costo", H, "A")),
