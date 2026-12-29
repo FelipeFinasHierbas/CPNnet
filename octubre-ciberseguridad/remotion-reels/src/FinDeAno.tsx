@@ -5,7 +5,8 @@ import { FAMILY, clampOpts, ease, fontsReady } from "./Reel";
 const GOLD = "#FFD27A";
 const CYAN = "#6FE3F5";
 const COLORS = [GOLD, CYAN, "#FF5A6E", "#4BE3A0", "#B79CFF", "#FFFFFF"];
-const MARCAS = ["segura", "aikido", "sophos", "kriptos", "safetica", "vicarius", "action1", "seceon", "sonicwall"];
+// todas las marcas publicadas en cpnnetsecurity.com (public/marcas, logos a color del sitio)
+const MARCAS = ["action1", "aikido", "algosec", "appgate", "cymulate", "faronics", "goto", "hacknoid", "ironchip", "kriptos", "lastpass", "ridge", "safetica", "seceon", "segura", "sonicwall", "sophos", "stellarcyber", "teramind", "veracode", "vicarius"];
 // zona segura del reel: x 100-980, y 200-1550
 
 const Fondo: React.FC = () => {
@@ -90,9 +91,9 @@ const sube = (frame: number, from: number) => ({
 const Gracias: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  if (frame >= 120) return null;
+  if (frame >= 105) return null;
   return (
-    <AbsoluteFill style={{ alignItems: "center", ...salida(frame, 120) }}>
+    <AbsoluteFill style={{ alignItems: "center", ...salida(frame, 105) }}>
       <div style={{ position: "absolute", top: 520, fontSize: 68, fontWeight: 700, color: "#fff", ...sube(frame, 8) }}>Gracias por este</div>
       <div style={{ position: "absolute", top: 640, display: "flex" }}>
         {"2026".split("").map((d, i) => {
@@ -112,21 +113,21 @@ const Gracias: React.FC = () => {
 };
 
 const Partners: React.FC = () => {
-  const frame = useCurrentFrame() - 120;
+  const frame = useCurrentFrame() - 105;
   const { fps } = useVideoConfig();
-  if (frame < 0 || frame >= 135) return null;
+  if (frame < 0 || frame >= 150) return null;
   return (
-    <AbsoluteFill style={salida(frame, 135)}>
-      <div style={{ position: "absolute", top: 450, left: 100, width: 880, textAlign: "center", fontSize: 62, fontWeight: 800, lineHeight: 1.18, color: "#fff", ...sube(frame, 2) }}>
-        Lo construimos junto a nuestros <span style={{ color: GOLD }}>partners</span>
+    <AbsoluteFill style={salida(frame, 150)}>
+      <div style={{ position: "absolute", top: 410, left: 100, width: 880, textAlign: "center", fontSize: 54, fontWeight: 800, lineHeight: 1.18, color: "#fff", ...sube(frame, 2) }}>
+        Lo construimos junto a nuestras <span style={{ color: GOLD }}>marcas</span>
       </div>
       {MARCAS.map((m, i) => {
-        const k = spring({ frame: frame - 16 - i * 5, fps, config: { damping: 12 } });
+        const k = spring({ frame: frame - 12 - i * 2.4, fps, config: { damping: 13 } });
         const col = i % 3;
         const row = Math.floor(i / 3);
         return (
-          <div key={m} style={{ position: "absolute", left: 100 + col * 300, top: 730 + row * 190 + Math.sin((frame + i * 9) / 14) * 7, width: 280, height: 160, borderRadius: 30, background: "rgba(255,255,255,.08)", border: `2px solid ${i % 2 ? CYAN : GOLD}55`, display: "flex", alignItems: "center", justifyContent: "center", opacity: Math.min(1, k * 2), translate: `${(1 - k) * (col - 1) * 600}px ${(1 - k) * 320}px`, scale: String(0.4 + 0.6 * k) }}>
-            <Img src={staticFile(`logos/${m}.png`)} style={{ width: 230, height: m === "vicarius" ? 100 : 74, objectFit: "contain" }} />
+          <div key={m} style={{ position: "absolute", left: 100 + col * 300, top: 600 + row * 134 + Math.sin((frame + i * 9) / 14) * 4, width: 280, height: 116, borderRadius: 24, background: "#fff", boxShadow: "0 14px 34px rgba(0,0,0,.4)", display: "flex", alignItems: "center", justifyContent: "center", opacity: Math.min(1, k * 2), translate: `${(1 - k) * (col - 1) * 600}px ${(1 - k) * 320}px`, scale: String(0.4 + 0.6 * k) }}>
+            <Img src={staticFile(`marcas/${m}.png`)} style={{ width: 232, height: m === "ridge" ? 80 : 64, objectFit: "contain" }} />
           </div>
         );
       })}
