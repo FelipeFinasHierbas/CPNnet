@@ -6,7 +6,7 @@ const GOLD = "#FFD27A";
 const CYAN = "#6FE3F5";
 const COLORS = [GOLD, CYAN, "#FF5A6E", "#4BE3A0", "#B79CFF", "#FFFFFF"];
 // todas las marcas publicadas en cpnnetsecurity.com (public/marcas, logos a color del sitio)
-const MARCAS = ["action1", "aikido", "algosec", "appgate", "cymulate", "faronics", "goto", "hacknoid", "ironchip", "kriptos", "lastpass", "ridge", "safetica", "seceon", "segura", "sonicwall", "sophos", "stellarcyber", "teramind", "veracode", "vicarius"];
+const MARCAS = ["sophos", "aikido", "vicarius", "sonicwall", "action1", "algosec", "appgate", "cymulate", "faronics", "goto", "hacknoid", "ironchip", "kriptos", "lastpass", "ridge", "safetica", "seceon", "segura", "stellarcyber", "teramind", "veracode"];
 // zona segura del reel: x 100-980, y 200-1550
 
 const Fondo: React.FC = () => {
